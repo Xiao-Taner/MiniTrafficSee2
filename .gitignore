@@ -1,0 +1,35 @@
+# 本地配置（含敏感信息，勿提交）
+config.yaml
+AGENTS.md
+PROJECT_OVERVIEW.md
+
+# 构建产物
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.res
+.vs/
+*.user
+*.suo
+x64/
+Debug/
+Release/
+
+# 日志
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+
+# 系统与 IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

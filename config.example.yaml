@@ -1,0 +1,100 @@
+# MiniTrafficSee2 配置示例
+# 使用前请复制为 config.yaml 并放在 exe 同目录，按需修改。
+# 本文件不含真实凭据，可安全提交到版本库。
+
+app:
+  # 是否置顶显示
+  topmost: true
+  # 是否鼠标穿透（true 后无法直接拖动窗口）
+  click_through: false
+  # 开机自启：true/false
+  auto_start: false
+  # 透明度：仅支持 100 / 80 / 60 / 40
+  opacity: 80
+  # 窗口左上角坐标
+  window_x: 120
+  window_y: 120
+  # UI 刷新间隔（毫秒）
+  refresh_ms: 1000
+  # 圆角半径（0-30）
+  corner_radius: 10
+  # 表格行高（逻辑像素，建议 10-30）
+  row_height: 14
+  # 字体大小（逻辑像素，建议 8-24）
+  font_size: 11
+  # 表格边距（上下左右，0-10）
+  margin: 0
+  # 三列宽度：名称 / RTT或用量 / 丢包或百分比（建议 20-200）
+  name_width: 60
+  rtt_width: 56
+  loss_width: 40
+  # 列与列之间的间隙（0-10）
+  cell_gap: 1
+
+probe:
+  # 是否启用探测模块
+  enabled: true
+  # 丢包率统计窗口（样本数，建议 10-50）
+  loss_window_samples: 20
+  # 代理（仅 HTTPS 探测使用；与浏览器一致时填，如 127.0.0.1:7890；留空用系统代理）
+  proxy: ""
+  targets:
+    # type 可选：ICMP / TCP / HTTPS
+    - name: "example-icmp"
+      host: "1.1.1.1"
+      type: "ICMP"
+      port: 0
+      enabled: true
+      interval_ms: 5000
+      timeout_ms: 1200
+    - name: "example-https"
+      host: "www.example.com"
+      type: "HTTPS"
+      port: 443
+      enabled: true
+      interval_ms: 5000
+      timeout_ms: 1500
+
+# 颜色阈值：RTT/Loss 低于 green 为绿色，低于 yellow 为黄色，否则红色
+thresholds:
+  rtt_green_max_ms: 100
+  rtt_yellow_max_ms: 300
+  loss_green_max_pct: 0
+  loss_yellow_max_pct: 20
+  loss_window_samples: 20
+
+colors:
+  # 通用颜色（格式必须是 #RRGGBB）
+  window_bg: "#ECECE8"
+  name_bg: "#D6D6D6"
+  text: "#111111"
+  # RTT 列颜色（正常/警告/异常/无数据）
+  rtt_ok: "#86D38C"
+  rtt_warn: "#E4C96A"
+  rtt_bad: "#D86767"
+  rtt_na: "#c55a11"
+  # 丢包列颜色
+  loss_ok: "#86D38C"
+  loss_warn: "#E4C96A"
+  loss_bad: "#D86767"
+  loss_na: "#c55a11"
+
+# 以下为敏感配置，请勿提交填有真实信息的 config.yaml
+x3ui:
+  # 是否启用 3x-ui 流量行显示
+  enabled: false
+  # 面板地址，例如：https://your-panel.com:port/路径/
+  base_url: "https://your-3xui-panel.example.com/path/"
+  username: ""
+  password: ""
+  two_factor_code: ""
+  # 要查询的客户端 UUID（面板里可复制）
+  target_uuid: "00000000-0000-0000-0000-000000000000"
+  # 总流量上限（GB），用于计算使用率
+  traffic_total_gb: 100
+  # 浮窗最后一行第一列显示的名称
+  display_name: "3x-ui"
+  # 证书路径（HTTPS 校验证书时可填 .pem/.crt 完整路径，留空则可能校验证书失败）
+  cert_path: ""
+  # 拉取周期（秒，建议 >= 60）
+  pull_interval_sec: 300
