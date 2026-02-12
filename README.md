@@ -59,4 +59,4 @@ msbuild .\MiniTrafficSee2.sln /t:Build /p:Configuration=Release /p:Platform=x64 
 - 首次使用请复制 `config.example.yaml` 为 `config.yaml` 再修改；仓库内仅保留示例模板。
 - 本地 `config.yaml` 已通过 `.gitignore` 忽略。
 
-更多约定见 [AGENTS.md](AGENTS.md)。
+
