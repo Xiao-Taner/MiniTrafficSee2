@@ -57,6 +57,17 @@ bool App::Init(HINSTANCE hInst) {
     hinst_ = hInst;
     LogEvent(L"Init start");
 
+    // 获取程序所在目录，构建配置文件的完整路径
+    wchar_t exe_path[MAX_PATH];
+    if (GetModuleFileNameW(nullptr, exe_path, MAX_PATH) > 0) {
+        std::wstring exe_dir = exe_path;
+        size_t pos = exe_dir.rfind(L'\\');
+        if (pos != std::wstring::npos) {
+            exe_dir = exe_dir.substr(0, pos + 1);
+            config_path_ = exe_dir + L"config.yaml";
+        }
+    }
+
     std::wstring err;
     if (!LoadConfigYaml(config_path_, cfg_, err)) {
         cfg_.targets = {
